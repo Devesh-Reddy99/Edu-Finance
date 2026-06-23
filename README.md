@@ -1,132 +1,175 @@
-# Event Budget Planning and Expense Approval System
+# Edu-Finance: AI-Powered Event Budget Management System
 
-A Spring Boot REST API for managing college event budgets, expense claims, and multi-level approval workflows. Developed for the course **UE23CS352B – Object Oriented Analysis and Design** at PES University.
+## Overview
 
-**Team C13 — Section C, PES University**
-- C Kaustubh (PES1UG23CS154)
-- Chiyedu Vishnu (PES1UG23CS169)
-- Dareddy Devesh Reddy (PES1UG23CS171)
-- BB Varun Kumar (PES1UG23CS131)
+Edu-Finance is an intelligent financial management platform designed for educational institutions to manage event budgets, expense claims, approvals, and financial auditing.
+
+The system combines traditional enterprise software with explainable AI and agentic decision-making.
 
 ---
 
-## Tech Stack
+## Key Features
 
-- Java 21 / Spring Boot 3.5.11
-- Spring Data JPA + Hibernate
-- Spring Security + JWT
-- H2 (dev) / MySQL (prod)
-- Maven
+### Event Budget Management
 
----
+* Event creation and budgeting
+* Expense category allocation
+* Budget utilization tracking
+* Financial reporting
 
-## Architecture & Design — at a glance
+### Multi-Level Approval Workflow
 
-**MVC Architecture** (framework-enforced, not counted toward the 4 patterns)
+* Coordinator approval
+* Dean approval
+* Finance approval
+* Approval routing strategies
 
-| Layer | Package | Classes |
-|---|---|---|
-| Model (domain + persistence) | `com.eventbudget.model.*` | `User`, `Budget`, `BudgetCategory`, `ExpenseClaim`, `ApprovalWorkflow`, … |
-| View | `src/main/resources/static/` | `index.html`, `app.js`, `style.css` (SPA consuming REST) |
-| Controller | `com.eventbudget.controller.*` | `AuthController`, `OrganizerController`, `ApproverController`, `FinanceController` |
-| Service (business logic) | `com.eventbudget.service.*` | `OrganizerService`, `ApproverService`, `FinanceService`, `AuthService`, `NotificationService`, `AuditService` |
-| Repository (data access) | `com.eventbudget.repository.*` | Spring Data JPA repositories |
+### Role-Based Access Control
 
-### Design Principles (SOLID — 1 per member)
+* Event Organizer
+* Approving Authority
+* Finance Administrator
 
-| # | Principle | Where it is applied |
-|---|---|---|
-| 1 | **Single Responsibility** | Each service has exactly one responsibility — `NotificationService` only dispatches notifications, `AuditService` only writes audit logs, `ReportExporter` implementations only serialise a budget. |
-| 2 | **Open / Closed** | `ApprovalRoutingStrategy` and `ReportExporter` are both open for extension (add a bean) and closed for modification (callers are untouched). |
-| 3 | **Liskov Substitution** | `EventOrganizer`, `ApprovingAuthority`, `FinanceAdmin` all substitute `User`; `canApprove` extends the base contract without breaking it. |
-| 4 | **Dependency Inversion** | All services depend on repository *interfaces* (Spring Data JPA) and on the `ApprovalRoutingStrategy` / `ReportExporter` interfaces rather than concrete classes. |
+### Explainable AI
 
-### Design Patterns (4 — covering Creational + Structural + Behavioral)
+* SHAP-based anomaly detection
+* Fraud risk analysis
+* Claim explainability
+* Probability scoring
 
-| # | Category | Pattern | Classes |
-|---|---|---|---|
-| 1 | Creational | **Factory** | [`ApprovalWorkflowFactory`](src/main/java/com/eventbudget/service/factory/ApprovalWorkflowFactory.java) |
-| 2 | Structural | **Adapter** | [`ReportExporter`](src/main/java/com/eventbudget/service/export/ReportExporter.java), [`CsvReportExporter`](src/main/java/com/eventbudget/service/export/CsvReportExporter.java), [`PdfReportExporter`](src/main/java/com/eventbudget/service/export/PdfReportExporter.java) |
-| 3 | Behavioral | **Strategy** | [`ApprovalRoutingStrategy`](src/main/java/com/eventbudget/service/strategy/ApprovalRoutingStrategy.java) + `AutoApprovalStrategy`, `SingleLevelApprovalStrategy`, `MultiLevelApprovalStrategy` |
-| 4 | Behavioral | **Chain of Responsibility** | [`ApprovalWorkflow`](src/main/java/com/eventbudget/model/approval/ApprovalWorkflow.java) + ordered [`ApprovalStep`](src/main/java/com/eventbudget/model/approval/ApprovalStep.java) handlers |
+### Agentic AI Auditor
 
-See [`PATTERNS.md`](PATTERNS.md) for full explanations with file references.
+The AI agent:
 
----
+* Collects pending expense claims.
+* Retrieves budget utilization data.
+* Sends claims to the SHAP prediction service.
+* Uses Gemini AI for financial auditing.
+* Generates risk assessments.
+* Recommends:
 
-## User Roles
+  * APPROVE
+  * FLAG_FOR_REVIEW
+  * ESCALATE
+* Logs all actions for auditing.
 
-| Role | Responsibilities |
-|---|---|
-| Event Organizer | Create events & budgets, submit expense claims |
-| Approving Authority | Review and approve/reject budgets and claims |
-| Finance Admin | Configure workflow thresholds, close budgets, export reports |
+### AI Risk Assessment
 
----
+Each expense claim receives:
 
-## Individual Contributions (major + minor use case per member)
-
-| Member | Major use case owned | Minor use case owned |
-|---|---|---|
-| C Kaustubh | Register / Login with JWT auth (AuthController, AuthService, JwtService, JwtAuthenticationFilter, SecurityConfig) | Role-based access & user profile (`/api/auth/me`) |
-| Chiyedu Vishnu | Create Event + Budget with category allocation (OrganizerController, OrganizerService, Budget/BudgetCategory entities) | View own budgets / events / notifications |
-| Dareddy Devesh Reddy | Multi-level Expense Claim approval (ApproverService + Strategy/Factory/Chain-of-Responsibility) | Approve / Reject Budget |
-| BB Varun Kumar | Submit Expense Claim + Export Budget CSV / PDF (FinanceService, ReportExporter adapters) | Configure Workflow thresholds, View Audit Log |
+* Risk level (HIGH/MEDIUM/LOW)
+* Fraud probability
+* SHAP explanation
+* AI-generated reasoning
+* Recommendation
 
 ---
 
-## Running Locally
-```bash
-mvn spring-boot:run
+## System Architecture
+
+```text
+Event Organizer
+       ↓
+Spring Boot Backend
+       ↓
+Expense Claims
+       ↓
+SHAP Prediction Service
+       ↓
+AI Agent (Gemini)
+       ↓
+Risk Assessment
+       ↓
+Approval Recommendation
 ```
 
-App starts on `http://localhost:8080`
-H2 console at `http://localhost:8080/h2-console`
+---
 
-## Seeded Users
+## Technology Stack
 
-All seeded accounts use password `password123`.
+### Backend
 
-| Role | Email |
-|---|---|
-| Organizer | `organizer@eventbudget.local` |
-| Approver | `coordinator@eventbudget.local` |
-| Approver | `dean@eventbudget.local` |
-| Finance Admin | `finance@eventbudget.local` |
+* Java Spring Boot
+* Spring Security
+* JWT Authentication
+* Maven
 
-## Key API Endpoints
+### AI Services
 
-- `POST /api/auth/register` — register a new organizer
-- `POST /api/auth/login` — get a JWT token
-- `GET /api/auth/me` — get the authenticated user profile
-- `GET /api/catalog/expense-categories` — list available expense categories and rules
-- `POST /api/organizer/events` — create an event
-- `POST /api/organizer/budgets` — submit a budget for approval
-- `POST /api/organizer/claims` — submit an expense claim
-- `GET /api/approver/budgets/pending` — list pending budgets
-- `POST /api/approver/budgets/{budgetId}/decision` — approve or reject a budget
-- `GET /api/approver/claims/pending` — list pending expense claims
-- `POST /api/approver/claims/{claimId}/decision` — approve or reject a claim
-- `POST /api/finance/workflow-configs` — create approval thresholds
-- `POST /api/finance/budgets/{budgetId}/close` — close an approved budget
-- `GET /api/finance/budgets/{budgetId}/export?format=CSV|PDF` — export a budget report
+* Python
+* Flask
+* SHAP
+* Scikit-learn
+* Gemini API
+
+### Database
+
+* H2 Database
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+
+### Visualization
+
+* Dashboard Analytics
+
+---
 
 ## Project Structure
+
+```text
+src/
+├── main/                 # Spring Boot backend
+├── flask_ai/
+│   ├── agent.py          # AI auditor agent
+│   ├── app.py            # Flask API
+│   ├── train.py          # Model training
+│   ├── dashboard.py      # Analytics dashboard
+│   └── model/
+└── resources/
 ```
-src/main/java/com/eventbudget/
-├── config/              # Security and app configuration
-├── controller/          # REST endpoints (MVC Controllers)
-├── dto/                 # Request and response objects
-├── exception/           # Custom exceptions and global handler
-├── model/               # JPA entities (MVC Model)
-│   ├── user/            # User hierarchy (LSP)
-│   ├── domain/          # Budget, expense, event entities
-│   └── approval/        # ApprovalWorkflow + ApprovalStep
-│                        #   ↳ Chain of Responsibility (Behavioral)
-├── repository/          # Spring Data JPA interfaces (DIP)
-├── security/            # JWT provider and auth filter
-└── service/             # Business logic
-    ├── strategy/        # Strategy Pattern (Behavioral)
-    ├── factory/         # Factory Pattern (Creational)
-    └── export/          # Adapter Pattern (Structural)
-```
+
+---
+
+## AI Agent Workflow
+
+1. Fetch pending claims.
+2. Collect budget information.
+3. Perform SHAP analysis.
+4. Generate risk scores.
+5. Send data to Gemini.
+6. Produce recommendations.
+7. Store audit logs.
+
+---
+
+## Future Improvements
+
+* PostgreSQL integration
+* Docker deployment
+* Cloud deployment
+* Real-time notifications
+* Large language model fine-tuning
+* Fraud detection improvements
+
+---
+
+## Author
+
+Devesh Reddy
+
+B.Tech Computer Science Engineering
+PES University
+
+---
+
+## Research Areas
+
+* Explainable AI (XAI)
+* Agentic AI Systems
+* Financial Risk Assessment
+* Workflow Automation
+* Intelligent Decision Support Systems
