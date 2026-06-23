@@ -1,0 +1,76 @@
+[
+  {
+    "type": "run_summary",
+    "status": "completed",
+    "message": "No pending claims found",
+    "actions": [],
+    "ran_at": "2026-06-17T23:23:28.567426",
+    "timestamp": "2026-06-17T23:23:28.567426"
+  },
+  {
+    "type": "claim_assessment",
+    "claimId": 2,
+    "risk": "LOW",
+    "recommendation": "APPROVE",
+    "reason": "Claim is within normal parameters and no anomalies were detected by the SHAP model.",
+    "shap_flagged": false,
+    "shap_explanation": "No anomaly detected. Claim is within normal parameters.",
+    "timestamp": "2026-06-18T00:16:43.600641"
+  },
+  {
+    "type": "run_summary",
+    "total_claims": 1,
+    "flagged": 0,
+    "summary": "One pending expense claim was analyzed, and it was identified as low risk with no anomalies detected by the SHAP model. The claim is recommended for approval.",
+    "ran_at": "2026-06-18T00:16:43.601641",
+    "timestamp": "2026-06-18T00:16:43.619736"
+  },
+  {
+    "type": "run_summary",
+    "status": "completed",
+    "message": "No pending claims found",
+    "actions": [],
+    "ran_at": "2026-06-21T23:20:50.679267",
+    "timestamp": "2026-06-21T23:20:50.688915"
+  },
+  {
+    "type": "run_summary",
+    "status": "completed",
+    "message": "No pending claims found",
+    "actions": [],
+    "ran_at": "2026-06-21T23:26:29.042142",
+    "timestamp": "2026-06-21T23:26:29.043142"
+  },
+  {
+    "type": "run_summary",
+    "status": "completed",
+    "message": "No pending claims found",
+    "actions": [],
+    "ran_at": "2026-06-21T23:54:36.540178",
+    "timestamp": "2026-06-21T23:54:36.540178"
+  },
+  {
+    "type": "run_summary",
+    "status": "completed",
+    "message": "No pending claims found",
+    "actions": [],
+    "ran_at": "2026-06-21T23:55:09.807411",
+    "timestamp": "2026-06-21T23:55:09.808362"
+  },
+  {
+    "type": "run_summary",
+    "status": "completed",
+    "message": "No pending claims found",
+    "actions": [],
+    "ran_at": "2026-06-23T22:38:04.162869",
+    "timestamp": "2026-06-23T22:38:04.172886"
+  },
+  {
+    "type": "run_summary",
+    "status": "completed",
+    "message": "No pending claims found",
+    "actions": [],
+    "ran_at": "2026-06-23T22:38:45.204920",
+    "timestamp": "2026-06-23T22:38:45.214926"
+  }
+]
